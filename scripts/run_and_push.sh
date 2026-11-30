@@ -9,6 +9,6 @@ cd /Users/asharfarooq/Desktop/Projects/WeatherLogger
 ./.venv/bin/python3 scripts/log_weather.py
 
 # Git automation
-git add .
+git add -- weather_log_*.txt
 git commit -m "Automated weather log update: $(date)"
 git push
