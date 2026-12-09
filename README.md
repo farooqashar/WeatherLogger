@@ -21,7 +21,8 @@ A lightweight, automated script to log weather data and sync it to GitHub.
    ```
 
 3. **Cron Automation**:
-   To run every Friday at 10 AM, add this to your `crontab -e`:
+   To run every Friday at 10 AM, add this to your `crontab -e` (replace `/path/to/WeatherLogger` with the project folder):
    ```cron
-   0 10 * * 5 .../run_and_push.sh > /dev/null 2>&1
+   0 10 * * 5 /path/to/WeatherLogger/scripts/run_and_push.sh >> /path/to/WeatherLogger/cron_log.txt 2>&1
    ```
+   Output and errors from each run are appended to `cron_log.txt` (gitignored). If fetching the weather fails, the script exits with a non-zero status and nothing is committed or pushed.
