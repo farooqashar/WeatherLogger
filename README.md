@@ -26,3 +26,11 @@ A lightweight, automated script to log weather data and sync it to GitHub.
    0 10 * * 5 /path/to/WeatherLogger/scripts/run_and_push.sh >> /path/to/WeatherLogger/cron_log.txt 2>&1
    ```
    Output and errors from each run are appended to `cron_log.txt` (gitignored). If fetching the weather fails, the script exits with a non-zero status and nothing is committed or pushed.
+
+   Before fetching the weather, the script runs `git pull --rebase` so commits merged on GitHub (or left behind by an earlier failed push) don't block the push, and it retries the push once if something lands in between. If that retry hits a rebase conflict, it aborts the rebase and exits non-zero rather than pushing conflict markers.
+
+4. **Pushing stranded commits**: Older versions of the script did not pull first, so after a PR was merged on GitHub their pushes were rejected and the log commits stayed only in the cron machine's clone. After updating that clone to this version (`git pull --rebase` in the project folder), run the script once by hand:
+   ```bash
+   ./scripts/run_and_push.sh
+   ```
+   It rebases the stranded commits onto `origin/main` and pushes them together with a new log line.
