@@ -12,6 +12,11 @@ cd "$(dirname "$0")/.."
 ./.venv/bin/python3 scripts/log_weather.py || exit 1
 
 # Git automation
+# Catch up with origin first (commits merged on GitHub, or local commits left
+# behind by an earlier failed push), so the push below is a fast-forward.
+# --autostash sets aside the uncommitted log change during the rebase.
+git pull --rebase --autostash
 git add -- 'weather_log_*.txt'
 git commit -m "Automated weather log update: $(date)" -- 'weather_log_*.txt'
-git push
+# If something landed on origin in the meantime, rebase once more and retry once
+git push || { git pull --rebase && git push; }
