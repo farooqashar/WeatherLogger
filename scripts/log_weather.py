@@ -3,8 +3,10 @@ import datetime
 import os
 import sys
 import time
+from urllib.parse import quote
 
-WEATHER_URL = "https://wttr.in?format=3"
+WEATHER_LOCATION = os.environ.get("WEATHER_LOCATION", "").strip() or "New York"
+WEATHER_URL = f"https://wttr.in/{quote(WEATHER_LOCATION, safe='')}?format=3&u"
 TIMEOUT_SECONDS = 10  # per attempt, so a stalled connection can't hang the cron job
 ATTEMPTS = 2
 RETRY_DELAY_SECONDS = 3
